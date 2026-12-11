@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to test product photos after a shopper changes variants | RAAS Digital</title>
+  <meta name="description" content="Test product variant photos, thumbnails, and zoom views across swatch changes, slow connections, deep links, and checkout.">
+  <link rel="canonical" href="https://abdullah-byte-blip.github.io/raas-product-variant-photo-guide/">
+  <style>
+    :root { color-scheme: light; color: #1a2833; background: #f3f6f8; font: 1.125rem/1.65 system-ui, sans-serif; }
+    body { margin: 0; }
+    article { max-width: 66ch; margin: auto; padding: clamp(1.2rem, 7vw, 4rem); }
+    header { border-top: .3rem solid #1b5f8a; padding-top: 1rem; }
+    h1, h2 { line-height: 1.15; text-wrap: balance; }
+    h1 { font-size: clamp(2.15rem, 7vw, 3.6rem); margin: 0; letter-spacing: -.035em; }
+    h2 { font-size: clamp(1.35rem, 4vw, 1.8rem); margin-top: 2rem; }
+    .byline { font-size: 1rem; margin-bottom: 1.6rem; }
+    a { color: #125c8a; text-underline-offset: .15em; }
+  </style>
+</head>
+<body>
+<main>
+<article>
+  <header>
+    <h1>How to test product photos after a shopper changes variants</h1>
+    <p class="byline">By <a href="https://raasdigital.org/">RAAS Digital</a></p>
+  </header>
+  <p>A shopper changes a bag from olive to black. The swatch says black, but the zoom view still shows the olive bag. The page looks correct at a glance because the first photo switched. Testing the product gallery means checking every view the shopper can open after a variant change.</p>
+  <h2>Start from a photo that the next variant lacks</h2>
+  <p>Pick two variants with different image sets. For example, the olive bag might have a fourth photo that shows its lining, while the black bag has three photos. Open the fourth olive photo on a phone, then select black. Check which black photo becomes active. If the same view is unavailable, the gallery should fall back to an image that belongs to black. Verify that the large image, selected thumbnail and image count agree. Then open the zoom view to check that it uses the same file.</p>
+  <p>If some photos intentionally apply to both variants, include one in the test. A shared dimensions diagram can stay visible, while a color-specific photo should change. Compare the gallery with the intended image list in the catalog so the test distinguishes shared assets from stale ones.</p>
+  <h2>Change variants before the images finish loading</h2>
+  <p>Throttle the network in browser developer tools. Choose black, then olive, before the black photos finish loading. Let both requests settle and check that the selected swatch, product photos and zoom view all match olive. Repeat once with the gallery open and once after closing it.</p>
+  <p>When a photo is slow to load, make sure the shopper can tell that the gallery is updating. Keep keyboard focus on the control they used. If focus moves when a thumbnail disappears, check where it lands and whether the next Tab press takes the shopper somewhere predictable. <a href="https://www.w3.org/WAI/ARIA/apg/patterns/carousel/">W3C guidance on accessible carousels</a></p>
+  <h2>Check the link and the cart</h2>
+  <p>If your store supports links to specific variants, open one in a fresh tab. Check that the intended swatch and matching photos appear on first load. Then add the product to a test cart and compare the selected variant’s label with the product page. Some stores intentionally use a shared cart thumbnail, so the line item’s variant label is the primary check. If the store promises variant-specific thumbnails, verify the cart image too.</p>
+  <p>When you file a bug, record the starting variant, the photo you had open, the next variant and which view showed the wrong image. A bug report that names the zoom view or thumbnail strip gives the team a much smaller place to look than “the gallery is wrong.”</p>
+</article>
+</main>
+</body>
+</html>
